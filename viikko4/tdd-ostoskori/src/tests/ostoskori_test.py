@@ -1,6 +1,7 @@
 import unittest
 
 from ostoskori import Ostoskori
+from ostos import Ostos
 from tuote import Tuote
 
 
@@ -30,7 +31,7 @@ class TestOstoskori(unittest.TestCase):
     def test_yhden_tuotteen_lisaamisen_jalkeen_kori_sisaltaa_tuotteen_maaran_yksi(self):
         maito = Tuote("Maito", 3)
         self.kori.lisaa_tuote(maito)
-        self.assertEqual(self.kori.ostokset().count(maito), 1)
+        self.assertEqual(self.kori.ostokset()[0].lukumaara(), 1)
 
     def test_kahden_tuotteen_lisaamisen_jalkeen_ostoskorissa_kaksi_tavaraa(self):
         maito = Tuote("Maito", 3)
@@ -56,3 +57,13 @@ class TestOstoskori(unittest.TestCase):
         self.kori.lisaa_tuote(maito)
         self.kori.lisaa_tuote(maito)
         self.assertEqual(len(self.kori.ostokset()), 1)
+
+    def test_kahden_saman_tuotteen_lisaamisen_jalkeen_ostokset_sisaltaa_ostoksen_nimella_ja_maaralla_kaksi(self):
+        maito = Tuote("Maito", 3)
+        self.kori.lisaa_tuote(maito)
+        self.kori.lisaa_tuote(maito)
+        ostokset = self.kori.ostokset()
+        self.assertEqual(len(ostokset), 1)
+        self.assertIsInstance(ostokset[0], Ostos)
+        self.assertEqual(ostokset[0].tuotteen_nimi(), "Maito")
+        self.assertEqual(ostokset[0].lukumaara(), 2)

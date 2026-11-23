@@ -1,4 +1,5 @@
 from tuote import Tuote
+from ostos import Ostos
 
 class Ostoskori:
     def __init__(self):
@@ -20,4 +21,10 @@ class Ostoskori:
         pass
 
     def ostokset(self):
-        return list(dict.fromkeys(self._tuotteet))
+        ostokset = {}
+        for tuote in self._tuotteet:
+            if tuote in ostokset:
+                ostokset[tuote].muuta_lukumaaraa(1)
+            else:
+                ostokset[tuote] = Ostos(tuote)
+        return list(ostokset.values())
