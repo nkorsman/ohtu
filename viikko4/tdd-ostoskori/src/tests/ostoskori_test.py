@@ -78,3 +78,11 @@ class TestOstoskori(unittest.TestCase):
         self.assertIsInstance(ostokset[0], Ostos)
         self.assertIs(ostokset[0].tuote, maito)
         self.assertEqual(ostokset[0].lukumaara(), 1)
+
+    def test_tuotteen_lisaamisen_ja_poistamisen_jalkeen_ostoskori_on_tyhja(self):
+        maito = Tuote("Maito", 3)
+        self.kori.lisaa_tuote(maito)
+        self.kori.poista_tuote(maito)
+        self.assertEqual(self.kori.hinta(), 0)
+        self.assertEqual(self.kori.tavaroita_korissa(), 0)
+        self.assertEqual(self.kori.ostokset(), [])
