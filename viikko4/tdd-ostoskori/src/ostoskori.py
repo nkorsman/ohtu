@@ -8,7 +8,7 @@ class Ostoskori:
         return len(self._tuotteet)
 
     def hinta(self):
-        return 0
+        return sum(tuote.hinta() for tuote in self._tuotteet)
 
     def lisaa_tuote(self, lisattava: Tuote):
         self._tuotteet.append(lisattava)
