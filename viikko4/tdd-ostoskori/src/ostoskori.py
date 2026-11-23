@@ -20,4 +20,4 @@ class Ostoskori:
         pass
 
     def ostokset(self):
-        return self._tuotteet
+        return list(dict.fromkeys(self._tuotteet))
