@@ -2,16 +2,16 @@ from tuote import Tuote
 
 class Ostoskori:
     def __init__(self):
-        pass
+        self._tuotteet = []
 
     def tavaroita_korissa(self):
-        return 0
+        return len(self._tuotteet)
 
     def hinta(self):
         return 0
 
     def lisaa_tuote(self, lisattava: Tuote):
-        pass
+        self._tuotteet.append(lisattava)
 
     def poista_tuote(self, poistettava: Tuote):
         pass
